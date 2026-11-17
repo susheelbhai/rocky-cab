@@ -1,0 +1,100 @@
+export type HeroSliderFormType = {
+    badge_text: string;
+    heading: string;
+    description: string;
+    heading_color: string;
+    description_color: string;
+    badge_color: string;
+    badge_bg_color: string;
+    button1_text: string;
+    button1_url: string;
+    button1_style: string;
+    button1_target: string;
+    button2_text: string;
+    button2_url: string;
+    button2_style: string;
+    button2_target: string;
+    text_position_x: string;
+    text_position_y: string;
+    text_width: string;
+    text_offset_x: string;
+    text_offset_y: string;
+    text_alignment: string;
+    buttons_position: string;
+    buttons_offset_x: string;
+    buttons_offset_y: string;
+    foreground_position_x: string;
+    foreground_position_y: string;
+    foreground_width: string;
+    foreground_offset_x: string;
+    foreground_offset_y: string;
+    overlay_color: string;
+    overlay_opacity: number;
+    features: FeatureItem[];
+    sort_order: number;
+    is_active: number;
+    background_image: string | File;
+    foreground_image: string | File;
+};
+
+export type FeatureItem = {
+    icon: string;
+    label: string;
+};
+
+export type HeroSliderData = {
+    id: number;
+    badge_text: string | null;
+    heading: string;
+    description: string | null;
+    heading_color: string;
+    description_color: string;
+    badge_color: string;
+    badge_bg_color: string;
+    button1_text: string | null;
+    button1_url: string | null;
+    button1_style: string;
+    button1_target: string;
+    button2_text: string | null;
+    button2_url: string | null;
+    button2_style: string;
+    button2_target: string;
+    text_position_x: string;
+    text_position_y: string;
+    text_width: string;
+    text_offset_x: string | null;
+    text_offset_y: string | null;
+    text_alignment: string;
+    buttons_position: string;
+    buttons_offset_x: string | null;
+    buttons_offset_y: string | null;
+    foreground_position_x: string;
+    foreground_position_y: string;
+    foreground_width: string;
+    foreground_offset_x: string | null;
+    foreground_offset_y: string | null;
+    overlay_color: string | null;
+    overlay_opacity: number;
+    features_json: FeatureBadge[] | null;
+    sort_order: number;
+    is_active: number;
+    background_image: string;
+    foreground_image: string | null;
+    created_date: string;
+};
+
+export type FeatureBadge = {
+    icon: string;
+    label: string;
+};
+
+export type PositionOptions = {
+    text_position_x: { label: string; value: string }[];
+    text_position_y: { label: string; value: string }[];
+    text_alignment: { label: string; value: string }[];
+    button_styles: { label: string; value: string }[];
+    button_targets: { label: string; value: string }[];
+    buttons_position: { label: string; value: string }[];
+    foreground_position_x: { label: string; value: string }[];
+    foreground_position_y: { label: string; value: string }[];
+};

@@ -1,0 +1,18 @@
+<?php
+
+namespace Database\Seeders\Testing\Webpages;
+
+use App\Models\Webpages\DpdpConsentLog;
+use Illuminate\Database\Seeder;
+
+class DpdpConsentLogSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        include __DIR__.'/../data/data.php';
+        DpdpConsentLog::insert($dpdp_consent_logs);
+    }
+}

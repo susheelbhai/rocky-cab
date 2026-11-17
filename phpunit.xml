@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Api">
+            <directory>tests/Api</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <ini name="memory_limit" value="3G"/>
+        <env name="APP_ENV" value="testing"/>
+        <env name="LIVE_AT" value="" force="true"/>
+        <env name="APP_RENDER_TYPE" value="inertia"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="DB_URL" value=""/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="SEND_MAIL" value="0" force="true"/>
+        <env name="SMS_ENABLED" value="0" force="true"/>
+        <env name="SEND_WHATSAPP_MSG" value="0" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="DEBUGBAR_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="HORIZON_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_USER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_ADMIN" value="false" force="true"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_PARTNER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_DEALER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_DISTRIBUTOR" value="false" force="true"/>
+        <env name="FEATURE_AUTH_TWO_FACTOR_TECHNICIAN" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_USER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_ADMIN" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_PARTNER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_DEALER" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_DISTRIBUTOR" value="false" force="true"/>
+        <env name="FEATURE_AUTH_EMAIL_VERIFICATION_TECHNICIAN" value="false" force="true"/>
+    </php>
+</phpunit>

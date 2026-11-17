@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Enforce All Steering Rules",
+  "description": "At the start of every prompt, remind the agent to verify compliance with ALL steering rules before making any changes.",
+  "version": "1",
+  "when": {
+    "type": "promptSubmit"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Before making ANY file changes in this turn, verify compliance with ALL rules in .kiro/steering/. Key checks: 1) package-first-rule: Only edit package source files, never project files directly (except small copy-to-project). 2) agent-behavior: Present plan and get user approval before writing code. 3) All other steering rules. Do NOT attempt any write until you have confirmed compliance."
+  }
+}

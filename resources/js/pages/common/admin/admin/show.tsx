@@ -1,0 +1,142 @@
+import { Head, usePage } from '@inertiajs/react';
+import { AdminTwoFactorStatus } from '@/components/two-factor';
+import EditRow from '@/components/table/edit-row';
+import Table from '@/components/table/table';
+import TableCard from '@/components/table/table-card';
+import TBody from '@/components/table/tbody';
+import THead from '@/components/table/thead';
+import AppLayout from '@/layouts/admin/app-layout';
+import { type SharedData } from '@/types';
+
+interface AdminData {
+    id: number;
+    name: string;
+    dob: string;
+    profile_pic: string;
+    address: string;
+    city: string;
+    state?: { id: number; name: string } | null;
+    email: string;
+    phone: string;
+    university?: { name: string };
+    is_active: number;
+    roles: Array<{
+        id: number;
+        name: string;
+        permissions: Array<{
+            id: number;
+            name: string;
+        }>;
+    }>;
+    permissions: Array<{
+        id: number;
+        name: string;
+    }>;
+    two_factor_enabled?: boolean;
+}
+
+export default function Dashboard() {
+    const admin =
+        ((usePage<SharedData>().props as SharedData & { data: AdminData })?.data) || {} as AdminData;
+
+    const thead = [
+        { title: 'Admin Detail', className: 'p-3', colSpan: 1 },
+        { title: '', className: 'p-3', colSpan: 1 },
+    ];
+
+    return (
+        <AppLayout>
+            <Head title="Admin Detail" />
+
+            <TableCard>
+                <Table>
+                    <THead data={thead} />
+                    <TBody>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Name</td>
+                            <td className="p-3">{admin.name}</td>
+                        </tr>
+                        {/* <tr className="border-y border-gray-200">
+                            <td className="p-3">Date of Birth</td>
+                            <td className="p-3">{admin.dob}</td>
+                        </tr> */}
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Email</td>
+                            <td className="p-3">{admin.email}</td>
+                        </tr>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Phone</td>
+                            <td className="p-3">{admin.phone}</td>
+                        </tr>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Profile Picture</td>
+                            <td className="p-3">
+                                <img className="w-16" src={admin.profile_pic} alt="Profile" width={320} />
+                            </td>
+                        </tr>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Address</td>
+                            <td className="p-3">{admin.address}</td>
+                        </tr>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">City</td>
+                            <td className="p-3">{admin.city}</td>
+                        </tr>
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">State</td>
+                            <td className="p-3">{admin.state?.name}</td>
+                        </tr>
+                        
+                        
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Roles</td>
+                            <td className="space-y-2 p-3">
+                                {admin.roles.map((role: { id: number; name: string; permissions: Array<{ id: number; name: string }> }) => (
+                                    <div key={role.id}>
+                                        <span className="font-semibold">
+                                            {role.name}
+                                        </span>
+                                        <div className="mt-1 ml-2 flex flex-wrap gap-2">
+                                            {role.permissions.map(
+                                                (perm: { id: number; name: string }) => (
+                                                    <span
+                                                        key={perm.id}
+                                                        className="inline-block rounded bg-gray-100 px-2 py-1 text-sm text-gray-700"
+                                                    >
+                                                        {perm.name}
+                                                    </span>
+                                                ),
+                                            )}
+                                        </div>
+                                    </div>
+                                ))}
+                            </td>
+                        </tr>
+
+                        <tr className="border-y border-gray-200">
+                            <td className="p-3">Permissions</td>
+                            <td className="p-3">
+                                {admin.permissions.map((perm: { id: number; name: string }) => (
+                                    <span
+                                        key={perm.id}
+                                        className="inline-block rounded bg-gray-100 px-2 py-1 text-sm text-gray-700"
+                                    >
+                                        {perm.name}
+                                    </span>
+                                ))}
+                            </td>
+                        </tr>
+                        <AdminTwoFactorStatus
+                            role="admin"
+                            id={admin.id}
+                            enabled={Boolean(admin.two_factor_enabled)}
+                            layout="row"
+                        />
+                        <EditRow href={route('admin.admin.edit', admin.id)} buttonName='Edit Admin' />
+
+                    </TBody>
+                </Table>
+            </TableCard>
+        </AppLayout>
+    );
+}

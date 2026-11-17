@@ -1,0 +1,9 @@
+---
+description: Before any action, read and follow all project rules in .cursor/rules/.
+globs: []
+alwaysApply: true
+---
+
+# Must read first
+
+Before responding or using tools, read and fully follow **all** rules in `.cursor/rules/` (including `agent-behavior.mdc`, package-first, conventions, etc.). Do not override or restate them in this file.

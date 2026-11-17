@@ -1,0 +1,9 @@
+*
+!.gitignore
+!.sync-exclude.lst
+!css/
+!css/**
+!images/
+!images/**
+!js/
+!js/**
