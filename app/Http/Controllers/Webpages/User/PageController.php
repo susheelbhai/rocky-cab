@@ -37,8 +37,8 @@ class PageController extends Controller
         $aboutSections = config('versionSwitcher.about', []);
 
         $this->seo(
-            title: 'About Us',
-            description: config('app.name').' — learn about our team, values, and mission.',
+            title: 'About '.config('app.name').' — Trusted Cab Service',
+            description: 'Learn about '.config('app.name').', our drivers, our fleet and our promise of safe, on-time and fairly priced cab rides.',
             canonical: route('about'),
         );
 
@@ -52,8 +52,8 @@ class PageController extends Controller
         $contactSections = config('versionSwitcher.contact', []);
 
         $this->seo(
-            title: 'Contact Us',
-            description: 'Contact '.config('app.name').'. Reach our team by phone, email, or message — we typically reply within 24–48 business hours.',
+            title: 'Contact '.config('app.name').' — Book or Enquire',
+            description: 'Call, email or message '.config('app.name').' to book a cab or ask about fares. We reply within 24–48 business hours.',
             canonical: route('contact'),
         );
 
@@ -95,7 +95,7 @@ class PageController extends Controller
 
         $this->seo(
             title: 'Privacy Policy',
-            description: 'Learn how '.config('app.name').' collects, uses, and protects your personal data.',
+            description: 'How '.config('app.name').' collects, uses and protects your booking and contact details.',
             canonical: route('privacy'),
         );
 
@@ -107,8 +107,8 @@ class PageController extends Controller
         $data = PageTnc::findOrFail(1);
 
         $this->seo(
-            title: 'Terms and Conditions',
-            description: 'Read '.config('app.name')."'s terms and conditions — billing, service scope, and your responsibilities.",
+            title: 'Terms & Conditions for Cab Booking',
+            description: 'Terms for booking with '.config('app.name').': fares, cancellations, passenger responsibilities and service scope.',
             canonical: route('tnc'),
         );
 
@@ -120,8 +120,8 @@ class PageController extends Controller
         $data = PageRefund::findOrFail(1);
 
         $this->seo(
-            title: 'Refund Policy',
-            description: 'Understand '.config('app.name')."'s refund and cancellation policy — eligibility, timelines, and how to request a refund.",
+            title: 'Cancellation & Refund Policy',
+            description: config('app.name').' cancellation and refund policy: eligibility, timelines and how to request a refund.',
             canonical: route('refund'),
         );
 
@@ -141,8 +141,8 @@ class PageController extends Controller
             ->all();
 
         $this->seo(
-            title: 'Download App',
-            description: 'Download the '.config('app.name').' apps for Android and iOS — scan the QR code or tap the store buttons.',
+            title: 'Download the '.config('app.name').' App',
+            description: 'Get the '.config('app.name').' app for Android and iOS to book cabs, track rides and manage trips.',
             canonical: route('download-app'),
         );
 
@@ -172,8 +172,8 @@ class PageController extends Controller
         $data = $faqs->values();
 
         $this->seo(
-            title: 'FAQ',
-            description: 'Find answers about '.config('app.name').' services, pricing, delivery, and support.',
+            title: 'Cab Booking FAQs',
+            description: 'Answers about '.config('app.name').' fares, booking, cancellations, payments, drivers and support.',
             canonical: route('faq'),
         );
 

@@ -1,8 +1,8 @@
-# {APP_NAME}
+# Rocky Cab
 
 ## About
 
-{APP_NAME} is a web application built with Laravel and React (Inertia.js).
+Rocky Cab is a web application built with Laravel and React (Inertia.js).
 
 ## Requirements
 
@@ -15,8 +15,8 @@
 
 ```bash
 # Clone the repository
-git clone git@github.com:{GITHUB_REPO}.git
-cd {PROJECT_SHORT_NAME}
+git clone git@github.com:susheelbhai/rocky-cab.git
+cd rocky-cab
 
 # Install PHP dependencies
 composer install

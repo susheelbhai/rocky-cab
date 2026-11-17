@@ -1,8 +1,8 @@
-# {APP_NAME}
+# Rocky Cab
 
 ## Deploy (production)
 
-Host: CloudPanel VPS (`{VPS_ID}`). Site user: `{SITE_USER}`. PHP: **{PHP_VERSION}**. App root: `/home/{SITE_USER}/htdocs/{DOMAIN}`.
+Host: CloudPanel VPS (`{VPS_ID}`). Site user: `{SITE_USER}`. PHP: **{PHP_VERSION}**. App root: `/home/{SITE_USER}/htdocs/rockycab.in`.
 
 No Horizon by default. Queue runs synchronously (`QUEUE_CONNECTION=sync`) unless you enable the database/Redis queue.
 
@@ -35,7 +35,7 @@ Same as `git push origin main` while `main` tracks `origin/main`.
 **2. VPS as root** — pull and build:
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && git pull origin main && source ~/.nvm/nvm.sh && npm install && npm run build'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && git pull origin main && source ~/.nvm/nvm.sh && npm install && npm run build'
 ```
 
 Wait until `npm run build` finishes (`vite build && vite build --ssr`) before expecting a new frontend. The SSR bundle lands in `bootstrap/ssr`.
@@ -43,13 +43,13 @@ Wait until `npm run build` finishes (`vite build && vite build --ssr`) before ex
 **3. VPS as root** — clear cached config, routes, views, and compiled classes:
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan optimize:clear'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan optimize:clear'
 ```
 
 **Force pull** — use this when `git pull` fails because files were edited on the server. It discards local changes to **tracked** files and matches GitHub exactly. Untracked files (`.cache/`, `storage/media-library/`, `public/.htaccess`) are left alone.
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && git fetch origin && git reset --hard origin/main && source ~/.nvm/nvm.sh && npm install && npm run build'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && git fetch origin && git reset --hard origin/main && source ~/.nvm/nvm.sh && npm install && npm run build'
 ```
 
 Do not `git add` untracked files on the server (`.cache/`, `storage/media-library/`, `public/.htaccess`). Those stay on the VPS only. Do not run `git clean` — that would delete them.
@@ -67,7 +67,7 @@ The VPS pulls from GitHub via an SSH deploy key. Run these once as root:
 **1. Generate a deploy key for the `{SITE_USER}` user:**
 
 ```bash
-sudo -u {SITE_USER} ssh-keygen -t ed25519 -f /home/{SITE_USER}/.ssh/github-{PROJECT_SHORT_NAME} -N ""
+sudo -u {SITE_USER} ssh-keygen -t ed25519 -f /home/{SITE_USER}/.ssh/github-rocky-cab -N ""
 ```
 
 **2. Configure SSH** so `git` uses that key. Create `/home/{SITE_USER}/.ssh/config`:
@@ -77,7 +77,7 @@ sudo -u {SITE_USER} tee /home/{SITE_USER}/.ssh/config <<'EOF'
 Host github.com
     HostName github.com
     User git
-    IdentityFile ~/.ssh/github-{PROJECT_SHORT_NAME}
+    IdentityFile ~/.ssh/github-rocky-cab
     IdentitiesOnly yes
 EOF
 chmod 600 /home/{SITE_USER}/.ssh/config
@@ -86,7 +86,7 @@ chmod 600 /home/{SITE_USER}/.ssh/config
 **3. Add the public key to GitHub:**
 
 ```bash
-cat /home/{SITE_USER}/.ssh/github-{PROJECT_SHORT_NAME}.pub
+cat /home/{SITE_USER}/.ssh/github-rocky-cab.pub
 ```
 
 Copy the output and add it as a **read-only deploy key** in your repo's **Settings → Deploy keys**. **⚠️ Never add the private key (without `.pub`).**
@@ -115,32 +115,32 @@ Should print `v20.x.x`.
 **5. Initialize git in the existing site directory** (CloudPanel creates the folder, so clone won't work):
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && git init && git remote add origin git@github.com:{GITHUB_REPO}.git && git fetch origin && git checkout -f main'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && git init && git remote add origin git@github.com:{GITHUB_REPO}.git && git fetch origin && git checkout -f main'
 ```
 
 The `-f` flag overwrites any default CloudPanel files. Back up `.htaccess` first if needed:
 
 ```bash
-sudo -u {SITE_USER} cp /home/{SITE_USER}/htdocs/{DOMAIN}/.htaccess /home/{SITE_USER}/.htaccess.bak
+sudo -u {SITE_USER} cp /home/{SITE_USER}/htdocs/rockycab.in/.htaccess /home/{SITE_USER}/.htaccess.bak
 ```
 
 **6. Install dependencies and build:**
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && composer install --no-dev --optimize-autoloader'
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && source ~/.nvm/nvm.sh && npm install && npm run build'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && composer install --no-dev --optimize-autoloader'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && source ~/.nvm/nvm.sh && npm install && npm run build'
 ```
 
 **7. Create the storage symlink:**
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan storage:link'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan storage:link'
 ```
 
 **8. Run migrations and seed:**
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan migrate --seed'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan migrate --seed'
 ```
 
 After this, `git pull origin main` in the deploy command authenticates automatically via the deploy key.
@@ -153,7 +153,7 @@ Media under `/storage/library/...` (logos, images, etc.) can return an **nginx-s
 
 **Fix:**
 
-1. CloudPanel → Sites → `{DOMAIN}` → Vhost.
+1. CloudPanel → Sites → `rockycab.in` → Vhost.
 2. In the `:8080` backend server block (and preferably the `:443` block for parity), find the static-asset `location` block and add `try_files`. Do not change any `{{...}}` CloudPanel tokens.
 
 ```nginx
@@ -189,7 +189,7 @@ INERTIA_SSR_URL=http://127.0.0.1:{SSR_PORT}
 Then:
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan optimize:clear'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan optimize:clear'
 ```
 
 **2. Confirm the SSR bundle** exists after `npm run build` (`bootstrap/ssr`).
@@ -199,14 +199,14 @@ sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bi
 ```ini
 [program:{SITE_USER}-ssr]
 process_name=%(program_name)s
-command=/usr/bin/php{PHP_VERSION} /home/{SITE_USER}/htdocs/{DOMAIN}/artisan inertia:start-ssr
-directory=/home/{SITE_USER}/htdocs/{DOMAIN}
+command=/usr/bin/php{PHP_VERSION} /home/{SITE_USER}/htdocs/rockycab.in/artisan inertia:start-ssr
+directory=/home/{SITE_USER}/htdocs/rockycab.in
 autostart=true
 autorestart=true
 user={SITE_USER}
 numprocs=1
 redirect_stderr=true
-stdout_logfile=/home/{SITE_USER}/htdocs/{DOMAIN}/storage/logs/ssr.log
+stdout_logfile=/home/{SITE_USER}/htdocs/rockycab.in/storage/logs/ssr.log
 environment=HOME="/home/{SITE_USER}",PATH="/home/{SITE_USER}/.nvm/versions/node/v20.20.2/bin:/usr/bin:/usr/local/bin",INERTIA_SSR_URL="http://127.0.0.1:{SSR_PORT}",INERTIA_SSR_PORT="{SSR_PORT}"
 ```
 
@@ -217,8 +217,8 @@ supervisorctl reread && supervisorctl update && supervisorctl start {SITE_USER}-
 **4. Prove it**
 
 ```bash
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan config:show inertia.ssr'
-sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/{DOMAIN} && /usr/bin/php{PHP_VERSION} artisan inertia:check-ssr'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan config:show inertia.ssr'
+sudo -u {SITE_USER} -H bash -lc 'cd /home/{SITE_USER}/htdocs/rockycab.in && /usr/bin/php{PHP_VERSION} artisan inertia:check-ssr'
 ```
 
 View Source of `/` must contain real markup **inside** `#app`, not an empty `<div id="app"></div>`. `inertia:check-ssr` only means *something* answered on the URL — confirm the port is this app’s, not another site’s.

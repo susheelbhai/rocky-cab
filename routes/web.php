@@ -39,7 +39,7 @@ Route::middleware([ShareDataMiddleware::class])->group(function () {
     require __DIR__.'/webpages/admin.php';
     require __DIR__.'/webpages/user.php';
     require __DIR__.'/auth/admin.php';
-    require __DIR__.'/auth/user.php';
+    // require __DIR__.'/auth/user.php';
     require __DIR__.'/auth/partner.php';
     require __DIR__.'/dashboard/admin.php';
     require __DIR__.'/dashboard/user.php';

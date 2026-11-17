@@ -21,8 +21,8 @@ class HomePageController extends Controller
         $homeData = $this->getCachedHomeData();
 
         $this->seo(
-            title: 'Explore Services, Projects, and Team',
-            description: config('app.name').' — explore our services, recent projects, and the team behind them. See what we offer and how to get started today.',
+            title: 'Book Outstation & City Cabs Online',
+            description: 'Book reliable cabs with '.config('app.name').' for outstation trips, airport transfers and city rides. Transparent fares, verified drivers, 24/7 support.',
             canonical: route('home'),
         );
 
