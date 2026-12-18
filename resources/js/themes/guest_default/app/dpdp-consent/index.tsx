@@ -1,1 +1,1 @@
-export { default } from './version1';
+export default function() { return null; }

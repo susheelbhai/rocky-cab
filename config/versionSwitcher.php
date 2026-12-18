@@ -27,7 +27,7 @@ return [
         'footer' => 'version2', // version1, version2, version3, version4
         'mobile_menu' => 'version1', // version1, version2
         'appointment' => 'version1', // version1, version2, version3
-        'dpdp_consent' => 'version1', // version1 (bottom bar), version2 (center modal), version3 (full-page gate) — empty to hide
+        'dpdp_consent' => '', // version1 (bottom bar), version2 (center modal), version3 (full-page gate) — empty to hide
         'cta_bar' => 'version1', // version1 (sticky call / WhatsApp / book bar)
         'scroll_to_top' => 'ring', // ring, pie, arrow (empty to hide)
         'google_map' => true, // true, false
